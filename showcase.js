@@ -3,17 +3,11 @@
 const BASE='https://kinhoob.github.io/';
 const P=[
  {s:'wrs',slug:'wrs-barber-previa',n:'WRS Barber',
-  c:{pt:'Barbearia · Agendamento completo',en:'Barbershop · Full booking flow',es:'Barbería · Agenda completa'},
+  c:{pt:'Barbearia · Conceito + e-mail',en:'Barbershop · Concept + email',es:'Barbería · Concepto + email'},
   d:{pt:'Agendamento de ponta a ponta: horários livres lidos da Google Agenda e confirmação por email.',en:'End-to-end booking: free slots read from Google Calendar, with email confirmation.',es:'Agenda de punta a punta: horarios libres leídos de Google Calendar y confirmación por email.'}},
  {s:'petvida',slug:'pet-vida-previa',n:'Pet Vida',
-  c:{pt:'Banho e tosa · Agendamento completo',en:'Pet grooming · Full booking flow',es:'Peluquería canina · Agenda completa'},
+  c:{pt:'Banho e tosa · Agenda + conceito',en:'Pet grooming · Booking + concept',es:'Peluquería canina · Agenda + concepto'},
   d:{pt:'Identidade azul e amarela do Instagram e agendamento em 5 passos integrado à Google Agenda.',en:'Blue and yellow brand from their Instagram, with a 5-step booking tied to Google Calendar.',es:'Identidad azul y amarilla de su Instagram y agenda en 5 pasos integrada a Google Calendar.'}},
- {s:'rockmyburger',slug:'rock-my-burger-previa',n:'Rock My Burger',
-  c:{pt:'Hamburgueria · Cardápio digital',en:'Burger joint · Digital menu',es:'Hamburguesería · Menú digital'},
-  d:{pt:'Cardápio com 40 itens reais, duas unidades e pedido montado direto para o WhatsApp da loja.',en:'Menu with 40 real items, two locations and the order sent straight to the store on WhatsApp.',es:'Menú con 40 ítems reales, dos sucursales y pedido enviado directo al WhatsApp de la tienda.'}},
- {s:'template',slug:'template-cardapio',n:'Template Cardápio',repo:'template-cardapio',
-  c:{pt:'Template · Cardápio digital',en:'Template · Digital menu',es:'Plantilla · Menú digital'},
-  d:{pt:'Base reutilizável (marca fictícia Brasa Burger): categorias, carrinho e pedido pelo WhatsApp, sem backend.',en:'Reusable base (fictional Brasa Burger brand): categories, cart and WhatsApp ordering, no backend.',es:'Base reutilizable (marca ficticia Brasa Burger): categorías, carrito y pedido por WhatsApp, sin backend.'}},
  {s:'fisionec',slug:'fisionec-previa',n:'Fisionec',
   c:{pt:'Clínica · Institucional',en:'Clinic · Institutional',es:'Clínica · Institucional'},
   d:{pt:'Site institucional para clínica de fisioterapia e núcleo de ensino, com tipografia editorial.',en:'Institutional site for a physiotherapy clinic and training school, with editorial type.',es:'Sitio institucional para clínica de fisioterapia y centro de enseñanza, con tipografía editorial.'}},
@@ -22,7 +16,10 @@ const P=[
   d:{pt:'Site de alto impacto para reprogramação de ECU e preparação de motores, com galeria.',en:'High-impact site for ECU tuning and engine prep, with a gallery.',es:'Sitio de alto impacto para reprogramación de ECU y preparación de motores, con galería.'}},
  {s:'astux',slug:'astux-previa',n:'ASTUX',
   c:{pt:'Estética automotiva',en:'Auto detailing',es:'Estética automotriz'},
-  d:{pt:'Site escuro e cinematográfico com fotos reais e chamada direta para o orçamento.',en:'Dark, cinematic site with real photos and a direct call to request a quote.',es:'Sitio oscuro y cinematográfico con fotos reales y llamada directa al presupuesto.'}}
+  d:{pt:'Site escuro e cinematográfico com fotos reais e chamada direta para o orçamento.',en:'Dark, cinematic site with real photos and a direct call to request a quote.',es:'Sitio oscuro y cinematográfico con fotos reales y llamada directa al presupuesto.'}},
+ {s:'rockmyburger',slug:'rock-my-burger-previa',n:'Rock My Burger',
+  c:{pt:'Hamburgueria · Cardápio digital',en:'Burger joint · Digital menu',es:'Hamburguesería · Menú digital'},
+  d:{pt:'Cardápio com 40 itens reais, duas unidades e pedido montado direto para o WhatsApp da loja.',en:'Menu with 40 real items, two locations and the order sent straight to the store on WhatsApp.',es:'Menú con 40 ítems reales, dos sucursales y pedido enviado directo al WhatsApp de la tienda.'}},
 ];
 const T={
  pt:{label:'Projetos',title:'Sites em movimento',note:'Conceitos de demonstração feitos como proposta para negócios locais. Não são projetos aprovados por clientes; marcas e fotos pertencem aos respectivos negócios.',tag:'Conceito',site:'Ver site',gh:'GitHub',of:'de',prev:'Anterior',next:'Próximo'},
@@ -52,9 +49,10 @@ const cards=P.map((p,i)=>{
   stage.appendChild(el);return el;});
 P.forEach((p,i)=>{const b=document.createElement('button');b.className='wk-li';b.innerHTML=`<span>0${i+1}</span>${p.n}`;b.onclick=()=>go(i);list.appendChild(b)});
 let cur=0,moved=false;
-function loadJs(slug,cb){ if(window.__W&&window.__W[slug]) return cb(); const s=document.createElement('script');s.src='media/'+slug+'.js';s.onload=cb;document.head.appendChild(s);}
+const NP={wrs:2,petvida:3,rockmyburger:3,fisionec:2,overspeed:3,astux:2};
+function loadJs(slug,cb){ if(window.__W&&window.__W[slug]) return cb(); let k=0; const nx=()=>{ k++; if(k>NP[slug]){ (window.__W=window.__W||{})[slug]=window.__C[slug]; return cb(); } const s=document.createElement('script');s.src='media/v-'+slug+'-'+k+'.js';s.onload=nx;document.head.appendChild(s);}; nx();}
 function setPosters(){
-  const s=document.createElement('script');s.src='media/posters.js';
+  const s=document.createElement('script');s.src='media/posters2.js';
   s.onload=()=>cards.forEach((c,i)=>{c.querySelector('img').src=window.__P[P[i].s]});document.head.appendChild(s);
 }
 function place(){
