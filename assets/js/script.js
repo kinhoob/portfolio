@@ -7,11 +7,11 @@ const T={
   pt:{
     nav_home:'Início',nav_about:'Sobre',nav_skills:'Habilidades',nav_projects:'Projetos',nav_contact:'Contato',
     hero_available:'Disponível para freelance',
-    hero_line1:'Olá, sou',hero_line3:'Dev Frontend',
+    hero_line1:'Olá, sou',hero_line3:'Desenvolvedor Full Stack',
     hero_subtitle:'Transformando ideias em experiências digitais poderosas. Apaixonado por interfaces limpas, código eficiente e soluções que fazem a diferença real.',
     hero_cta1:'Ver Projetos',hero_cta2:'Entre em Contato',
     stat_exp:'Anos de Exp.',stat_proj:'Projetos',stat_comp:'Empresas',
-    badge_text:'Dev Frontend',location:'Olinda, Pernambuco',exp_badge:'Anos de\nExperiência',
+    badge_text:'Desenvolvedor Full Stack',location:'Olinda, Pernambuco',exp_badge:'Anos de\nExperiência',
     about_label:'Sobre mim',about_title:'Transformando desafios\nem soluções digitais',
     acard1_title:'Resolutivo',acard1_text:'Experiência prática em suporte técnico e resolução de problemas em ambiente corporativo real.',
     acard2_title:'Foco em UI/UX',acard2_text:'Interfaces responsivas com atenção à usabilidade. Boas práticas de organização e estruturação de código.',
@@ -42,11 +42,11 @@ const T={
   en:{
     nav_home:'Home',nav_about:'About',nav_skills:'Skills',nav_projects:'Projects',nav_contact:'Contact',
     hero_available:'Available for freelance',
-    hero_line1:"Hello, I'm",hero_line3:'Frontend Dev',
+    hero_line1:"Hello, I'm",hero_line3:'Full Stack Developer',
     hero_subtitle:'Transforming ideas into powerful digital experiences. Passionate about clean interfaces, efficient code, and solutions that make a real difference.',
     hero_cta1:'View Projects',hero_cta2:'Contact Me',
     stat_exp:'Years Exp.',stat_proj:'Projects',stat_comp:'Companies',
-    badge_text:'Frontend Dev',location:'Olinda, Pernambuco',exp_badge:'Years of\nExperience',
+    badge_text:'Full Stack Developer',location:'Olinda, Pernambuco',exp_badge:'Years of\nExperience',
     about_label:'About me',about_title:'Transforming challenges\ninto digital solutions',
     acard1_title:'Problem Solver',acard1_text:'Hands-on experience in technical support and real-world problem solving in corporate environments.',
     acard2_title:'UI/UX Focused',acard2_text:'Responsive interfaces with attention to usability. Good practices in code organization and structure.',
@@ -77,11 +77,11 @@ const T={
   es:{
     nav_home:'Inicio',nav_about:'Sobre mí',nav_skills:'Habilidades',nav_projects:'Proyectos',nav_contact:'Contacto',
     hero_available:'Disponible para freelance',
-    hero_line1:'Hola, soy',hero_line3:'Dev Frontend',
+    hero_line1:'Hola, soy',hero_line3:'Desarrollador Full Stack',
     hero_subtitle:'Transformando ideas en experiencias digitales poderosas. Apasionado por interfaces limpias, código eficiente y soluciones que hacen una diferencia real.',
     hero_cta1:'Ver Proyectos',hero_cta2:'Contáctame',
     stat_exp:'Años de Exp.',stat_proj:'Proyectos',stat_comp:'Empresas',
-    badge_text:'Dev Frontend',location:'Olinda, Pernambuco',exp_badge:'Años de\nExperiencia',
+    badge_text:'Desarrollador Full Stack',location:'Olinda, Pernambuco',exp_badge:'Años de\nExperiencia',
     about_label:'Sobre mí',about_title:'Transformando desafíos\nen soluciones digitales',
     acard1_title:'Resolutivo',acard1_text:'Experiencia práctica en soporte técnico y resolución de problemas en entorno corporativo real.',
     acard2_title:'Foco en UI/UX',acard2_text:'Interfaces responsivas con atención a la usabilidad. Buenas prácticas en organización y estructura de código.',
@@ -520,9 +520,27 @@ document.querySelectorAll('.btn-p,.btn-s').forEach(btn=>{
 /* ═══════════════════════════════════════════════
    FORM
 ═══════════════════════════════════════════════ */
-document.getElementById('fsub').addEventListener('click',()=>{
+document.getElementById('fsub').addEventListener('click', async (event)=>{
+  event.preventDefault();
   const n=document.getElementById('f-name').value.trim();
   const e=document.getElementById('f-email').value.trim();
   const m=document.getElementById('f-msg').value.trim();
-  if(n&&e&&m) window.location.href=`mailto:marcodavibdemelo@gmail.com?subject=Contato Portfolio - ${n}&body=${encodeURIComponent(m+'\n\nDe: '+n+'\nEmail: '+e)}`;
+  const trap=document.getElementById('f-website').value;
+  const status=document.getElementById('form-status');
+  const button=document.getElementById('fsub');
+  if(!n||!e||!m){status.textContent=lang==='pt'?'Preencha nome, email e mensagem.':lang==='es'?'Completa nombre, correo y mensaje.':'Please fill in your name, email and message.';return;}
+  if(!document.getElementById('f-email').checkValidity()){document.getElementById('f-email').reportValidity();return;}
+  if(trap)return;
+  button.disabled=true;
+  status.textContent=lang==='pt'?'Enviando...':lang==='es'?'Enviando...':'Sending...';
+  try{
+    await fetch('https://script.google.com/macros/s/AKfycbzP0sDankZQ6w5tKw0L93XqKewNErM8E56d9rnw-Qcfwvd5tuei3Bujx6IkAzHPkGJGpw/exec',{
+      method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({type:'portfolio-contact',name:n,email:e,message:m,website:trap})
+    });
+    status.textContent=lang==='pt'?'Pedido enviado. Confira seu email; se não chegar, tente pelo email ou WhatsApp.':lang==='es'?'Solicitud enviada. Revisa tu correo; si no llega, intenta por email o WhatsApp.':'Submission sent. Check your inbox; if it does not arrive, try email or WhatsApp.';
+    document.getElementById('f-name').value='';document.getElementById('f-email').value='';document.getElementById('f-msg').value='';
+  }catch(err){
+    status.textContent=lang==='pt'?'Não foi possível enviar agora. Tente pelo email ou WhatsApp.':lang==='es'?'No se pudo enviar. Inténtalo por correo o WhatsApp.':'Could not send. Please try email or WhatsApp.';
+  }finally{button.disabled=false;}
 });
