@@ -1,0 +1,20 @@
+/* CTA "Solicitar uma prévia do meu site" na navbar */
+.nav-cta{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 18px;margin-right:10px;border-radius:999px;background:var(--accent);color:#fff!important;font-family:'Syne',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.03em;white-space:nowrap;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 6px 22px var(--ag);transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s}
+.nav-cta svg{width:16px;height:16px;fill:currentColor;flex:none}
+.nav-cta::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);animation:ctaShine 4.5s 2.5s infinite}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 34px var(--ag)}
+.nav-cta .cta-s{display:none}
+@keyframes ctaShine{0%,60%{left:-60%}100%{left:140%}}
+.nav-links li.nav-cta-li{display:none}
+@media(max-width:1060px){.nav-cta{padding:0 14px;font-size:.7rem;margin-right:6px}}
+@media(max-width:900px){
+  .nav-cta{padding:0 12px;height:32px;margin-right:4px}
+  .nav-cta .cta-l,.nav-cta svg{display:none}
+  .nav-cta .cta-s{display:inline}
+  nav.mob-open .nav-links li.nav-cta-li{display:block;order:-1}
+  .nav-cta-li .nav-cta{display:flex;justify-content:center;height:48px;margin:0 0 6px;font-size:.82rem}
+  .nav-cta-li .nav-cta .cta-l,.nav-cta-li .nav-cta svg{display:inline}
+  .nav-cta-li .nav-cta .cta-s{display:none}
+}
+@media(max-width:480px){.nav-inner{padding:0 14px}.nav-ctrl{gap:3px}.lang-btn{padding:4px 6px}.theme-btn{width:46px}[data-theme=dark] .theme-knob{transform:translateX(20px)}.nav-cta{padding:0 12px;font-size:.7rem;margin-right:2px}.nav-hamburger{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){.nav-cta::before{animation:none}.nav-cta{transition:none}}
