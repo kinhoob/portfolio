@@ -236,10 +236,12 @@
         <div class="fg"><label class="fl lang-el" data-key="f_name">Nome</label><input type="text" class="fi" id="f-name" placeholder="Marco Davi"></div>
         <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="f-email" placeholder="seu@email.com"></div>
         <div class="fg"><label class="fl lang-el" data-key="f_msg">Projeto / Mensagem</label><textarea class="ft" id="f-msg" placeholder="Conta sobre o seu projeto..."></textarea></div>
+        <input type="text" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="fsub" id="fsub">
           <span class="lang-el" data-key="f_send">Enviar Mensagem</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
+        <p id="form-status" class="fl" style="margin-top:.9rem;min-height:1.2em"></p>
       </div>
     </div>
   </div>
@@ -264,3 +266,4 @@
 <script src="demos.js"></script>
 </body>
 </html>
+
