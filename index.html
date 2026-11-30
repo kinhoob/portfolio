@@ -4,13 +4,43 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Marco Davi — Desenvolvedor Full Stack</title>
+  <meta name="description" content="Marco Davi, desenvolvedor full stack em Recife. Sites rápidos e bonitos que vendem: barbearias, clínicas, restaurantes e mais."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Marco Davi"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="og:title" content="Marco Davi | Sites que vendem"/>
+  <meta property="og:description" content="Portfólio de sites em movimento: WRS Barber, Pet Vida, Fisionec, Overspeed, ASTUX e Rock My Burger."/>
+  <meta property="og:url" content="https://kinhoob.github.io/portfolio/"/>
+  <meta property="og:image" content="https://kinhoob.github.io/portfolio/og-cover.jpg"/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Marco Davi, desenvolvedor full stack: sites que vendem"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Marco Davi | Sites que vendem"/>
+  <meta name="twitter:description" content="Portfólio de sites em movimento: WRS Barber, Pet Vida, Fisionec, Overspeed, ASTUX e Rock My Burger."/>
+  <meta name="twitter:image" content="https://kinhoob.github.io/portfolio/og-cover.jpg"/>
+  <meta name="theme-color" content="#0a0908"/>
+  <script>(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('introSeen'))document.documentElement.classList.add('intro-lock')}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/style.css"/>
   <link rel="stylesheet" href="showcase.css"/>
+  <link rel="stylesheet" href="intro.css"/>
 </head>
 <body>
+
+  <div id="intro" aria-hidden="true">
+    <div class="in-panel top"></div><div class="in-panel bot"></div>
+    <div class="in-content">
+      <div class="in-top"><span>Portfólio</span><span>Recife, BR</span></div>
+      <div class="in-name"><span class="w"><span>Marco</span></span><span class="w"><span>Davi</span></span></div>
+      <div class="in-bar"><b id="in-fill"></b></div>
+      <div class="in-bottom"><div class="in-sub">Desenvolvedor Full Stack · Sites que vendem</div><div class="in-count"><span id="in-num">0</span><i>%</i></div></div>
+    </div>
+  </div>
+
 
   <!-- ═══════════════════════════════════════════════
        CORTINA DE ANIMAÇÃO DE MUDANÇA DE IDIOMA
@@ -177,6 +207,9 @@
     </div>
   </div>
 </footer>
+<a id="wa-float" href="https://wa.me/5581983656583?text=Oi%20Marco%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20site" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.25.69-1.45 1.32-2 1.37-.51.05-.99.24-3.33-.69-2.82-1.11-4.6-3.99-4.74-4.18-.14-.19-1.13-1.5-1.13-2.86s.71-2.03.96-2.31c.25-.28.55-.35.73-.35h.52c.17 0 .39-.06.61.46.23.55.78 1.9.85 2.04.07.14.11.3.02.49-.09.19-.14.3-.28.46-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.69-.18 1.38z"/></svg><span>Fale comigo</span></a>
+
+  <script src="intro.js"></script>
 <script src="showcase.js"></script>
 <script src="assets/js/script.js"></script>
 <script src="demos.js"></script>
