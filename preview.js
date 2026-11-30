@@ -19,3 +19,18 @@ if(links){var li=document.createElement('li');li.className='nav-cta-li';li.appen
 document.querySelectorAll('.nav-cta').forEach(function(a){a.querySelector('.cta-l').textContent=X[lang()].l;a.querySelector('.cta-s').textContent=X[lang()].s;});
 document.querySelectorAll('[data-lang-switch]').forEach(function(x){x.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.nav-cta').forEach(function(a){a.href=href()})},1600);});});
 })();
+
+/* Traducao completa: textos extras, placeholders, titulo e data-lang (usado pela vitrine) */
+(function(){
+var E={
+ pt:{in_port:'Portfólio',in_sub:'Desenvolvedor Full Stack · Sites que vendem',avail_sub:'Respondo em até 24h',f_email:'Email',ph_email:'seu@email.com',ph_msg:'Conte sobre o seu projeto...',doc_title:'Marco Davi — Desenvolvedor Full Stack'},
+ en:{in_port:'Portfolio',in_sub:'Full Stack Developer · Websites that sell',avail_sub:'I reply within 24h',f_email:'Email',ph_email:'you@email.com',ph_msg:'Tell me about your project...',doc_title:'Marco Davi — Full Stack Developer'},
+ es:{in_port:'Portafolio',in_sub:'Desarrollador Full Stack · Sitios que venden',avail_sub:'Respondo en hasta 24h',f_email:'Correo',ph_email:'tu@correo.com',ph_msg:'Cuéntame sobre tu proyecto...',doc_title:'Marco Davi — Desarrollador Full Stack'}
+};
+['pt','en','es'].forEach(function(k){if(T[k])Object.assign(T[k],E[k]);});
+function ph(l){var t=T[l]||T.pt,a=document.getElementById('f-email'),b=document.getElementById('f-msg');
+ if(a)a.placeholder=t.ph_email;if(b)b.placeholder=t.ph_msg;document.title=t.doc_title;}
+var _f=finishLang;
+finishLang=function(l){_f(l);document.documentElement.setAttribute('data-lang',l);ph(l);};
+renderText(lang);finishLang(lang);
+})();
