@@ -1,0 +1,17 @@
+window.D={
+pt:{ch_t:'Canais no YouTube',ig_t:'Instagram',subs:'inscritos',flw:'seguidores',views:'visualizações',reel:'Ver reel',chan:'Ver canal',ch_note:'Números informados em outubro de 2026.',tr1:'Sites e landing pages que vendem',tr2:'Edição de vídeo que prende',tr3:'Motion design que marca',nav_dev:'Site',nav_ed:'Vídeo',nav_mo:'Motion',nav_ab:'Sobre',cta:'Solicitar orçamento',avail:'Disponível para novos projetos',
+h1a:'<em>Sites</em> que vendem.',h1b:'Vídeos que <em>prendem</em>.',h1c:'<em>Motion</em> que marca.',sub:'Site, vídeo e motion. Tudo com o mesmo olhar.',btn_work:'Ver trabalhos',
+ed_reels:'Reels',ed_yt:'YouTube',soon:'Em breve',note:'Conceitos de demonstração feitos como proposta para negócios locais. Não são projetos aprovados por clientes; marcas e fotos pertencem aos respectivos negócios.',
+tag:'Conceito',visit:'Visitar site',of:'de',about_p:'Desenvolvedor full stack com mais de 3 anos de experiência. Também edito vídeo e faço motion: site rápido, vídeo que segura e animação com acabamento.',
+s1:'anos de exp.',s2:'projetos',s3:'empresas',ct_h:'Vamos fazer algo <em>juntos</em>?',wa:'Oi Marco, vi seu portfólio e quero solicitar um orçamento'},
+en:{ch_t:'YouTube channels',ig_t:'Instagram',subs:'subscribers',flw:'followers',views:'views',reel:'Watch reel',chan:'View channel',ch_note:'Numbers as reported in October 2026.',tr1:'Sites and landing pages that sell',tr2:'Video editing that hooks',tr3:'Motion design that sticks',nav_dev:'Site',nav_ed:'Video',nav_mo:'Motion',nav_ab:'About',cta:'Request a quote',avail:'Available for new projects',
+h1a:'<em>Websites</em> that sell.',h1b:'Videos that <em>hook</em>.',h1c:'<em>Motion</em> that sticks.',sub:'Site, video and motion. One eye for all of it.',btn_work:'See work',
+ed_reels:'Reels',ed_yt:'YouTube',soon:'Coming soon',note:'Demo concepts made as proposals for local businesses. Not client-approved projects; brands and photos belong to their respective businesses.',
+tag:'Concept',visit:'Visit site',of:'of',about_p:'Full stack developer with 3+ years of experience. I also edit video and do motion: a fast site, a video that holds attention and animation with polish.',
+s1:'years exp.',s2:'projects',s3:'companies',ct_h:"Let's make something <em>together</em>?",wa:"Hi Marco, I saw your portfolio and I'd like to request a quote"},
+es:{ch_t:'Canales de YouTube',ig_t:'Instagram',subs:'suscriptores',flw:'seguidores',views:'visualizaciones',reel:'Ver reel',chan:'Ver canal',ch_note:'Cifras informadas en octubre de 2026.',tr1:'Sitios y landing pages que venden',tr2:'Edición de video que atrapa',tr3:'Motion design que marca',nav_dev:'Sitio',nav_ed:'Video',nav_mo:'Motion',nav_ab:'Sobre mí',cta:'Solicitar presupuesto',avail:'Disponible para nuevos proyectos',
+h1a:'<em>Sitios</em> que venden.',h1b:'Videos que <em>enganchan</em>.',h1c:'<em>Motion</em> que marca.',sub:'Sitio, video y motion. Una sola mirada para todo.',btn_work:'Ver trabajos',
+ed_reels:'Reels',ed_yt:'YouTube',soon:'Próximamente',note:'Conceptos de demostración hechos como propuesta para negocios locales. No son proyectos aprobados por clientes; marcas y fotos pertenecen a sus negocios.',
+tag:'Concepto',visit:'Visitar sitio',of:'de',about_p:'Desarrollador full stack con más de 3 años de experiencia. También edito video y hago motion: sitio rápido, video que retiene y animación con acabado.',
+s1:'años exp.',s2:'proyectos',s3:'empresas',ct_h:'¿Hacemos algo <em>juntos</em>?',wa:'Hola Marco, vi tu portafolio y quiero solicitar un presupuesto'}
+};
