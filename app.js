@@ -90,6 +90,7 @@ var autoIO=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.
 function slot(d,ratio){
   var el=document.createElement('div');el.className='slot rv '+ratio;
   var M=window.__MEDIA&&d.m&&window.__MEDIA[d.m];
+  if(!M&&d.f){var B='https://kinhoob.github.io/portfolio/media/';M={v:B+d.f+'.mp4',p:B+d.f+'.jpg'}}
   if(M){
     el.className+=' has';el.innerHTML='<video muted loop playsinline autoplay preload="metadata" poster="'+M.p+'" src="'+M.v+'"></video>';
     var v=$('video',el);autoIO.observe(v);
@@ -131,7 +132,7 @@ function tr(){var D=window.D[lang];$$('[data-t]').forEach(function(e){e.textCont
 document.addEventListener('langchange',function(){if(ED)tr()});
 loadMedia(function(){
   var mt=$('#mo-track');
-  [{m:'motion-1',r:'h'},{m:'eras-1',r:'v'},{r:'h'},{r:'v'},{r:'h'},{r:'v'}].forEach(function(d){var sl=document.createElement('div');sl.className='swiper-slide mo-s';var el=slot(d,d.r);el.classList.remove('rv');sl.appendChild(el);mt.appendChild(sl)});
+  [{m:'motion-1',r:'h'},{m:'eras-1',r:'v'},{f:'motion-v6b',r:'v'},{f:'eras-v2',r:'v'}].forEach(function(d){var sl=document.createElement('div');sl.className='swiper-slide mo-s';var el=slot(d,d.r);el.classList.remove('rv');sl.appendChild(el);mt.appendChild(sl)});
   mkSw('#mo-sw',{loop:true,spaceBetween:16,on:{slideChange:function(){moMute()}}},'#mo-prev','#mo-next');
   buildEd();
 });
