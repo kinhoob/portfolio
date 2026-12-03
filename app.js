@@ -33,6 +33,7 @@ $('#theme').addEventListener('click',function(){var t=h.getAttribute('data-theme
   var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0a0908':'#f3f1eb'});
 /* ---------- dev carousel (igual ao v1) ---------- */
 var P=[
+ {s:'thiago',slug:'portfolio-thiago',n:'Thiago Alves',k:0,v:OLD+'6-thiago-s.mp4',p:OLD+'5-thiago.jpg',c:{pt:'Editor de vídeo · Portfólio',en:'Video editor · Portfolio',es:'Editor de video · Portafolio'},d:{pt:'Portfólio para editor de vídeo e designer: trabalhos para creators, showreel, empresas atendidas e briefing direto.',en:'Portfolio for a video editor and designer: creator work, showreel, clients served and a direct briefing form.',es:'Portafolio para editor de video y diseñador: trabajos para creators, showreel, empresas atendidas y briefing directo.'}},
  {s:'wrs',slug:'wrs-barber-previa',n:'WRS Barber',k:2,c:{pt:'Barbearia · Conceito + e-mail',en:'Barbershop · Concept + email',es:'Barbería · Concepto + email'},d:{pt:'Agendamento de ponta a ponta: horários livres lidos da Google Agenda e confirmação por email.',en:'End-to-end booking: free slots read from Google Calendar, with email confirmation.',es:'Agenda de punta a punta: horarios libres leídos de Google Calendar y confirmación por email.'}},
  {s:'petvida',slug:'pet-vida-previa',n:'Pet Vida',k:3,c:{pt:'Banho e tosa · Agenda + conceito',en:'Pet grooming · Booking + concept',es:'Peluquería canina · Agenda + concepto'},d:{pt:'Identidade azul e amarela do Instagram e agendamento em 5 passos integrado à Google Agenda.',en:'Blue and yellow brand from their Instagram, with a 5-step booking tied to Google Calendar.',es:'Identidad azul y amarilla de su Instagram y agenda en 5 pasos integrada a Google Calendar.'}},
  {s:'rockmyburger',slug:'rock-my-burger-previa',n:'Rock My Burger',k:3,c:{pt:'Hamburgueria · Cardápio digital',en:'Burger joint · Digital menu',es:'Hamburguesería · Menú digital'},d:{pt:'Cardápio com 40 itens reais, duas unidades e pedido montado direto para o WhatsApp da loja.',en:'Menu with 40 real items, two locations and the order sent straight to the store on WhatsApp.',es:'Menú con 40 ítems reales, dos sucursales y pedido enviado directo al WhatsApp de la tienda.'}},
@@ -50,11 +51,12 @@ function loadJs(slug,k0,cb){
   window.__W=window.__W||{};if(window.__W[slug])return cb();var k=0;
   (function nx(){k++;if(k>k0){window.__W[slug]=(window.__C||{})[slug];return cb()}js(OLD+'v-'+slug+'-'+k+'.js',nx)})();
 }
-js(OLD+'posters2.js',function(){cards.forEach(function(c,i){if(window.__P)c.querySelector('img').src=window.__P[P[i].s]})});
+js(OLD+'posters2.js',function(){cards.forEach(function(c,i){if(P[i].p)c.querySelector('img').src=P[i].p;else if(window.__P)c.querySelector('img').src=window.__P[P[i].s]})});
 function activate(c,i){
   var v=c.querySelector('video');
   var play=function(){if(i!==cur||!vis)return;v.play().then(function(){c.classList.add('ready')}).catch(function(){})};
   if(v.src){play();return}
+  if(P[i].v){v.src=P[i].v;v.addEventListener('loadeddata',play,{once:true});v.load();return}
   loadJs(P[i].s,P[i].k,function(){if(!v.src&&window.__W[P[i].s])v.src=window.__W[P[i].s];v.addEventListener('loadeddata',play,{once:true});v.load()});
 }
 function place(){
