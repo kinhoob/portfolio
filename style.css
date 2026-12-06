@@ -263,13 +263,13 @@ html.cur-off #cur,html.cur-off #cur-d{opacity:0}
 .cs:hover .cs-row:not(:hover){opacity:.32}
 .cs-row:hover{padding-left:1.4rem;color:var(--ac)}
 .cs-n{font:600 .78rem var(--d);letter-spacing:.14em;color:var(--ac)}
-.cs-nm{font:800 clamp(1.7rem,4.2vw,3.5rem)/1.05 var(--d);letter-spacing:-.03em}
+.cs-nm{font:800 clamp(1.3rem,2.5vw,2.2rem)/1.1 var(--d);letter-spacing:-.03em}
 .cs-c{font:700 .68rem var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);text-align:right;max-width:20ch;line-height:1.4}
 .cs-row u{text-decoration:none;font:700 1.6rem var(--d);color:var(--ac);justify-self:end;transition:transform .5s var(--e)}
 .cs-row:hover u{transform:translate(4px,-4px) rotate(0deg)}
 .cs-th{display:none}
 .cs-hint{display:block;margin-top:1rem;font-size:.78rem;color:var(--tx3);letter-spacing:.04em}
-#cs-float{position:fixed;left:0;top:0;width:clamp(260px,26vw,380px);aspect-ratio:16/10;border-radius:14px;overflow:hidden;z-index:40;pointer-events:none;opacity:0;scale:.7;transition:opacity .3s,scale .45s var(--e);box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(201,164,104,.4);background:var(--stage)}
+#cs-float{position:fixed;left:0;top:0;width:clamp(300px,30vw,460px);aspect-ratio:16/10;border-radius:14px;overflow:hidden;z-index:40;pointer-events:none;opacity:0;scale:.7;transition:opacity .3s,scale .45s var(--e);box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(201,164,104,.4);background:var(--stage)}
 #cs-float.on{opacity:1;scale:1}
 #cs-float i{position:absolute;inset:0;background-size:cover;background-position:top center;opacity:0;transition:opacity .25s;transform:scale(1.06)}
 #cs-float i.on{opacity:1}
@@ -338,3 +338,10 @@ html.cur-off #cur,html.cur-off #cur-d{opacity:0}
 .cs-rv{opacity:0;transform:translateY(34px);transition:opacity .7s var(--dl,0s),transform .9s var(--e) var(--dl,0s),padding .5s var(--e),color .3s}.cs-rv.in{opacity:1;transform:none}
 .cs:hover .cs-row.in:not(:hover){opacity:.32}
 @media(prefers-reduced-motion:reduce){.cs-rv{opacity:1;transform:none}}
+
+#cs-float i video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s}
+#cs-float i.ready video{opacity:1}
+#cs-float i.pan{background-size:100% auto;background-position:50% 0;animation:csPan 7s ease-in-out infinite alternate}
+@keyframes csPan{to{background-position:50% 100%}}
+.cs-c{font-size:.64rem}
+.cs-row{padding-block:clamp(.9rem,1.6vw,1.25rem)}
