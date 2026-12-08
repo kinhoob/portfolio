@@ -125,8 +125,8 @@ function fit(){
 }
 addEventListener('resize',fit);
 function setMode(m){
-  var p=P[cur];if(m==='video'&&!p.k)m='live';mode=m;
-  $$('[data-m]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);if(b.getAttribute('data-m')==='video')b.style.display=p.k?'':'none'});
+  var p=P[cur];if(m==='video')m='live';mode=m;
+  $$('[data-m]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);if(b.getAttribute('data-m')==='video')b.style.display='none'});
   $$('[data-d]').forEach(function(b){b.disabled=m!=='live';b.classList.toggle('on',b.getAttribute('data-d')===dev&&m==='live')});
   cV.setAttribute('data-mode',m);cV.setAttribute('data-dev',dev);
   var lv=$('#cf-live'),vb=$('#cf-vid');ifr=null;lv.innerHTML='';vb.innerHTML='';
@@ -141,13 +141,13 @@ function setMode(m){
 function openCase(i,x,y){
   var first=cur<0&&!cs.classList.contains('open');cur=i;lastF=document.activeElement;
   if(x!=null)cs.style.setProperty('--ox',x+'px'),cs.style.setProperty('--oy',y+'px');
-  textCase();dev='desk';setMode(P[i].k?'video':'live');
+  textCase();dev='desk';setMode('live');
   cs.removeAttribute('inert');cs.setAttribute('aria-hidden','false');cs.classList.add('open');h.classList.add('lock');
   if(first||true){cs.scrollTop=0}
   setTimeout(function(){$('#cs-x').focus({preventScroll:true})},60);
 }
 function swapCase(d){var n=P.length,i=((cur+d)%n+n)%n;cs.classList.add('swap');SND.play('select');
-  setTimeout(function(){cur=i;textCase();dev='desk';setMode(P[i].k?'video':'live');cs.scrollTop=0;cs.classList.remove('swap')},260)}
+  setTimeout(function(){cur=i;textCase();dev='desk';setMode('live');cs.scrollTop=0;cs.classList.remove('swap')},260)}
 function closeCase(){if(!cs.classList.contains('open'))return;cs.classList.remove('open');cs.setAttribute('aria-hidden','true');cs.setAttribute('inert','');h.classList.remove('lock');SND.play('close');
   var v=cV.querySelector('video');if(v)v.pause();setTimeout(function(){if(!cs.classList.contains('open')){$('#cf-live').innerHTML='';$('#cf-vid').innerHTML='';ifr=null;cur=-1}},700);if(lastF&&lastF.focus)lastF.focus({preventScroll:true})}
 $('#cs-x').addEventListener('click',closeCase);
